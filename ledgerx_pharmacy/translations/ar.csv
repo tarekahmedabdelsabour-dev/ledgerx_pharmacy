@@ -326,3 +326,7 @@ Write Off,إعدام
 Analysis,تحليل
 Reorder Plan for This Branch,خطة إعادة الطلب لهذا الفرع
 Distribution Plan for Branch Needs,خطة توزيع لاحتياج الفروع
+A manager can go higher. Prices are always the public price unless a manager changes them.,المدير يستطيع تجاوز هذا. الأسعار دائماً سعر الجمهور ما لم يغيّرها المدير.
+Maximum Discount for Pharmacists and Assistants (%),أقصى خصم للصيادلة والمساعدين (%)
+Pricing Control,التحكم في التسعير
+Row {0}: a discount above {1}% needs a pharmacy manager,الصف {0}: الخصم الأعلى من {1}% يحتاج مدير الصيدلية
