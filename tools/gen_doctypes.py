@@ -28,7 +28,7 @@ def col(name):
 	return f(name, "Column Break")
 
 
-def perms(*rows):
+def perms(*rows, system_manager_read_only=False):
 	"""mode: r | rw | rwc | all | sub (rwc + submit) | full (all + submit/cancel/amend)"""
 	out = []
 	for role, mode in rows:
@@ -44,7 +44,10 @@ def perms(*rows):
 		if mode == "full":
 			p.update({"cancel": 1, "amend": 1})
 		out.append(p)
-	out.append({"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "print": 1, "export": 1})
+	if system_manager_read_only:
+		out.append({"role": "System Manager", "read": 1, "report": 1, "print": 1, "export": 1})
+	else:
+		out.append({"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "print": 1, "export": 1})
 	return out
 
 
@@ -288,7 +291,7 @@ doctype("Controlled Drug Log", [
 	f("sales_invoice", "Link", "Sales Invoice", options="Sales Invoice", read_only=1),
 	f("cancelled", "Check", "Cancelled", read_only=1, in_standard_filter=1),
 	f("balance_after", "Float", "Branch Balance After", read_only=1),
-], autoname="format:CDL-.YYYY.-.#####", icon="fa fa-lock", perms=perms((MGR, "r"), (PH, "r")))
+], autoname="format:CDL-.YYYY.-.#####", icon="fa fa-lock", perms=perms((MGR, "r"), (PH, "r"), system_manager_read_only=True))
 
 
 def build():

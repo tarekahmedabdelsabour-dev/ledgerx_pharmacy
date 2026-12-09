@@ -126,3 +126,13 @@ def test_arabic_csv_keeps_placeholders_and_has_no_duplicates():
 			assert row[0] not in seen, f"{p}: duplicate key {row[0][:40]!r}"
 			seen.add(row[0])
 			assert sorted(re.findall(r"\{\d*\}", row[0])) == sorted(re.findall(r"\{\d*\}", row[1])), f"{p}: placeholder mismatch in {row[0][:40]!r}"
+
+
+def test_controlled_drug_register_cannot_be_written_by_hand():
+	"""The register is filled from sales invoices and every field is read-only: a manual New form is blank, and a
+	statutory register must not be editable or deletable by anyone."""
+	path = os.path.join(PKG, "pharmacy", "doctype", "controlled_drug_log", "controlled_drug_log.json")
+	with open(path, encoding="utf-8") as fh:
+		dt = json.load(fh)
+	for p in dt["permissions"]:
+		assert not (p.get("create") or p.get("write") or p.get("delete")), p["role"]
